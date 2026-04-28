@@ -1,0 +1,55 @@
+{
+	"name": "ak-image-scrape",
+	"version": "0.1.0",
+	"type": "module",
+	"description": "Multi-source image scraper with optional AI curation (Gemini Vision) and GCS upload. Hybrid Node CLI + bundled Python scrapers.",
+	"main": "index.js",
+	"types": "types.d.ts",
+	"bin": {
+		"ak-image-scrape": "./cli.js"
+	},
+	"files": [
+		"index.js",
+		"cli.js",
+		"types.d.ts",
+		"lib/",
+		"python/",
+		"docs/",
+		"README.md",
+		"CLAUDE.md"
+	],
+	"scripts": {
+		"test": "vitest run test/unit",
+		"test:unit": "vitest run test/unit",
+		"test:integration": "RUN_INTEGRATION=1 vitest run test/integration",
+		"test:watch": "vitest watch",
+		"test:coverage": "vitest run --coverage",
+		"typecheck": "tsc --noEmit",
+		"prepublishOnly": "npm test"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ak--47/ak-image-scrape.git"
+	},
+	"author": "AK <ak@mixpanel.com>",
+	"license": "MIT",
+	"engines": {
+		"node": ">=18"
+	},
+	"dependencies": {
+		"@google-cloud/storage": "^7.14.0",
+		"ak-gemini": "^2.2.1",
+		"p-limit": "^6.1.0",
+		"p-retry": "^6.2.1",
+		"sharp": "^0.34.0",
+		"sharp-phash": "^2.1.0",
+		"yargs": "^17.7.2"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"@types/yargs": "^17.0.33",
+		"@vitest/coverage-v8": "^2.1.0",
+		"typescript": "^5.6.0",
+		"vitest": "^2.1.0"
+	}
+}

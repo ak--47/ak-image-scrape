@@ -1,0 +1,16 @@
+{
+	"compilerOptions": {
+		"target": "ES2022",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"allowJs": true,
+		"checkJs": true,
+		"noEmit": true,
+		"esModuleInterop": true,
+		"strict": false,
+		"resolveJsonModule": true,
+		"skipLibCheck": true
+	},
+	"include": ["index.js", "cli.js", "lib/**/*.js"],
+	"exclude": ["node_modules", "test", "python", ".venv"]
+}
